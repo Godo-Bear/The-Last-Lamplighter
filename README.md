@@ -42,6 +42,13 @@ npm run preview
 | Use, read, pull | E (hold E and walk away from a crate to pull it) | X | Use |
 | Pause | Esc or P | Start | II |
 
+These are the defaults. In **Controls** (on the title screen or the pause menu) you can:
+
+- **Keyboard:** click any key and press a new one. Each action can have up to three keys; Backspace clears a slot, and **Reset keys** puts the defaults back. The tutorial lines use whatever keys you chose.
+- **Touch screen:** tap **Move touch buttons**, then drag each button where you want it, tap one to change its size, make them all more see-through, or **Swap sides** for left-handed play. Positions are measured from the nearest screen corner, so a layout keeps its shape when the phone turns.
+
+Both are saved in the browser with the rest of your progress.
+
 ## The hotel
 
 | Area | Levels | Something new |
@@ -71,6 +78,7 @@ src/levels/kit.js     building blocks the levels share
 src/levels/prelude.js the climbing stretch at the start of every level
 src/audio.js          all sound, synthesised with the Web Audio API
 src/ui/ui.js          menus, HUD, notes, death cards, endings, touch buttons
+src/ui/controls.js    the Controls menu: key rebinding and the touch button editor
 src/debug.js          window.LL, the hook the test bot uses
 tests/                Playwright tests
 tools/charview.html   a viewer for the player character (dev only)
@@ -98,6 +106,7 @@ npm test
 - checks that the monsters can catch you (standing still in the roof chase, walking on the planks above the water thing, a lit torch in front of the Caretaker)
 - the title menu, settings, keyboard play and pause, with no console errors or warnings
 - a phone-sized touch screen, and the game running with localStorage blocked
+- rebinding keys (the new keys work in play, the old ones stop, a key taken from another action moves) and moving, resizing and swapping the touch buttons; both survive a reload
 
 ## Deploy to Cloudflare Workers
 

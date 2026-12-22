@@ -1,7 +1,8 @@
 // Menus, HUD, subtitles, death cards, notes, endings and touch buttons.
 import { game, startLevel, loadLevel, currentUse } from '../game.js';
 import { ctx } from '../ctx.js';
-import { input, consume, touchDown, touchUp, setUiBlocker } from '../input.js';
+import { input, consume, touchDown, touchUp, setUiBlocker, keyFor } from '../input.js';
+import { initControls, editingTouch, onControlsShown } from './controls.js';
 import { save, store, sparkCount, resetProgress } from '../save.js';
 import { startAudio, setVolume, sfxs, setArea } from '../audio.js';
 import { LEVELS } from '../levels/index.js';
@@ -62,15 +63,32 @@ export function initUI(opts) {
   // touch buttons
   document.querySelectorAll('#touch .tb').forEach((b) => {
     const k = b.dataset.k;
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId); startAudio(); touchDown(k); if (k === 'run') b.classList.toggle('active'); else b.classList.add('active'); });
-    const up = () => { touchUp(k); if (k !== 'run') b.classList.remove('active'); };
+    b.addEventListener('pointerdown', (e) => { if (editingTouch()) return; e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId); startAudio(); touchDown(k); if (k === 'run') b.classList.toggle('active'); else b.classList.add('active'); });
+    const up = () => { if (editingTouch()) return; touchUp(k); if (k !== 'run') b.classList.remove('active'); };
     b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
   });
+
+  initControls({ showPanel: (id) => showPanel(id), hideMenu });
 
   ctx.bus.on('read-note', (id) => openNote(id));
   ctx.bus.on('ending-start', () => {});
   addEventListener('pointerdown', () => startAudio(), { once: true });
   addEventListener('keydown', () => startAudio(), { once: true });
+}
+
+// lines written for the default keys, told with the player's own keys
+const KEYWORDS = /Hold S\b|\bShift\b|\b[Pp]ress F\b|\bF turns|\b([Pp]ress|[Hh]old) E\b|\bA and D\b|\bSpace to jump/g;
+function withKeys(t) {
+  const k = (a, fb) => keyFor(a) || fb;
+  return t.replace(KEYWORDS, (m, verb) => {
+    if (m === 'Hold S') return `Hold ${k('duck', 'Duck')}`;
+    if (m === 'Shift') return k('run', 'Run');
+    if (/ress F$/.test(m)) return `${m[0]}ress ${k('torch', 'the torch key')}`;
+    if (m === 'F turns') return `${k('torch', 'The torch key')} turns`;
+    if (verb) return `${verb} ${k('use', 'Use')}`;
+    if (m === 'A and D') return `${k('left', 'Left')} and ${k('right', 'Right')}`;
+    return `${k('jump', 'Jump')} to jump`;
+  });
 }
 
 function begin(level, cp) {
@@ -84,6 +102,7 @@ export function showPanel(id, from) {
   else if (id === 'mainPanel' || id === 'pausePanel') lastPanelOpenedFrom = id;
   else lastPanelOpenedFrom = game.state === 'pause' ? 'pausePanel' : 'mainPanel';
   $('menu').hidden = false;
+  if (id === 'controlsPanel') onControlsShown();
   for (const p of document.querySelectorAll('.panel')) p.hidden = p.id !== id;
   if (id === 'levelsPanel') buildLevelGrid();
   if (id === 'collectPanel') buildCollect();
@@ -185,7 +204,7 @@ export function updateUI(dt) {
     else if (game.state === 'pause' && !$('menu').hidden) resume();
   }
   $('hud').hidden = !(playing || game.state === 'pause') || !!game.endingKind;
-  $('touch').hidden = !(input.touch && playing && !game.endingKind);
+  $('touch').hidden = !(editingTouch() || (input.touch && playing && !game.endingKind));
   if (!lv) return;
   // sparks
   const lvSparks = lv.sparks.map((s) => (s.got ? '✦' : '·')).join(' ');
@@ -213,15 +232,16 @@ export function updateUI(dt) {
     v3.set(u.x, u.y + 2.0, 0).project(ctx.R.camera);
     $('use').style.left = clamp((v3.x * 0.5 + 0.5) * innerWidth, 80, innerWidth - 80) + 'px';
     $('use').style.top = (0.5 - v3.y * 0.5) * innerHeight + 'px';
-    $('use').textContent = (input.touch ? '' : input.gamepad ? 'X  ' : 'E  ') + u.label;
+    $('use').textContent = (input.touch ? '' : input.gamepad ? 'X  ' : (keyFor('use') ? keyFor('use') + '  ' : '')) + u.label;
   }
   // subtitles
   const m = game.msg;
   const sayEl = $('say');
   if (m && (playing || game.endingKind)) {
     let t = m.text;
-    if (input.touch) t = t.replace(/Aim it with the mouse/g, 'Drag to aim it').replace(/ with F\b/g, '').replace(/\(F\)/g, '').replace(/Hold S to creep/g, 'Hold ▼ to creep').replace(/Hold Shift/g, 'Tap Run').replace(/Press E/g, 'Press Use').replace(/Space to jump/g, 'Press Jump').replace(/Walk with A and D\./g, '').replace(/hold E/g, 'hold Use');
-    else if (input.gamepad) t = t.replace(/Aim it with the mouse/g, 'Aim it with the right stick').replace(/ with F\b/g, ' with RB').replace(/Hold S to creep/g, 'Hold B to creep').replace(/Hold Shift/g, 'Hold LB').replace(/Press E/g, 'Press X').replace(/Space to jump/g, 'A to jump').replace(/Walk with A and D/g, 'Walk with the left stick').replace(/hold E/g, 'hold X');
+    if (input.touch) t = t.replace(/Press F\b/g, 'Press Torch').replace(/\bF turns/g, 'Torch turns').replace(/Aim it with the mouse/g, 'Drag to aim it').replace(/ with F\b/g, '').replace(/\(F\)/g, '').replace(/Hold S to creep/g, 'Hold ▼ to creep').replace(/Hold Shift/g, 'Tap Run').replace(/Press E/g, 'Press Use').replace(/Space to jump/g, 'Press Jump').replace(/Walk with A and D\./g, '').replace(/hold E/g, 'hold Use');
+    else if (input.gamepad) t = t.replace(/Aim it with the mouse/g, 'Aim it with the right stick').replace(/ with F\b/g, ' with RB').replace(/Hold S to creep/g, 'Hold B to creep').replace(/Hold Shift/g, 'Hold LB').replace(/Press F\b/g, 'Press RB').replace(/\bF turns/g, 'RB turns').replace(/Press E/g, 'Press X').replace(/Space to jump/g, 'A to jump').replace(/Walk with A and D/g, 'Walk with the left stick').replace(/hold E/g, 'hold X');
+    else t = withKeys(t);
     if (t !== sayText) { sayText = t; sayEl.textContent = t; }
     sayEl.classList.add('on');
   } else sayEl.classList.remove('on');

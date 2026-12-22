@@ -1,3 +1,5 @@
+import { DEFAULT_KEYS } from './input.js';
+
 // Progress, settings and collectibles, kept in localStorage. Every access is
 // wrapped so private browsing or a full disk never breaks the game.
 const KEY = 'last-lamplighter-v1';
@@ -20,6 +22,8 @@ export const defaults = () => ({
     hints: true,
     shake: true,
     subtitles: true,
+    keys: DEFAULT_KEYS(), // action -> up to 3 key codes
+    touch: { layout: {}, opacity: 1 }, // moved on-screen buttons: name -> {h, x, v, y, s}
   },
 });
 
@@ -32,7 +36,10 @@ export function loadSave() {
       const d = JSON.parse(raw);
       const base = defaults();
       Object.assign(save, base, d);
-      save.settings = Object.assign(base.settings, d.settings || {});
+      const ds = d.settings || {};
+      save.settings = Object.assign(base.settings, ds);
+      save.settings.keys = Object.assign(DEFAULT_KEYS(), ds.keys || {});
+      save.settings.touch = Object.assign({ layout: {}, opacity: 1 }, ds.touch || {});
       save.cur = Object.assign(base.cur, d.cur || {});
     }
   } catch (e) {

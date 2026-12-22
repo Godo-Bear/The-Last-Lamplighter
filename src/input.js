@@ -14,11 +14,40 @@ export const input = {
   lastDevice: 'keyboard',
 };
 
-const KEYMAP = {
-  KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
-  ShiftLeft: 'run', ShiftRight: 'run', Space: 'jump', KeyW: 'jump', ArrowUp: 'jump',
-  KeyS: 'duck', ArrowDown: 'duck', ControlLeft: 'duck', KeyE: 'use',
+// Keyboard bindings: up to three keys per action, changed in the Controls
+// menu and kept in save.settings.keys. Escape always pauses.
+export const ACTIONS = [
+  ['left', 'Walk left'], ['right', 'Walk right'], ['jump', 'Jump'], ['duck', 'Duck / creep'],
+  ['run', 'Run (hold)'], ['use', 'Use / push / pull'], ['torch', 'Torch on / off'], ['pause', 'Pause'],
+];
+export const DEFAULT_KEYS = () => ({
+  left: ['KeyA', 'ArrowLeft', null], right: ['KeyD', 'ArrowRight', null], jump: ['Space', 'KeyW', 'ArrowUp'],
+  duck: ['KeyS', 'ArrowDown', 'ControlLeft'], run: ['ShiftLeft', 'ShiftRight', null], use: ['KeyE', null, null],
+  torch: ['KeyF', null, null], pause: ['KeyP', null, null],
+});
+let KEYMAP = {}, bindings = DEFAULT_KEYS();
+export function setKeyBindings(b) {
+  bindings = b; KEYMAP = {};
+  for (const [a, codes] of Object.entries(b)) for (const c of codes || []) if (c && !KEYMAP[c]) KEYMAP[c] = a;
+  for (const k in keys) keys[k] = false;
+  recompute();
+}
+const NAMES = {
+  Space: 'Space', ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', ShiftLeft: 'Shift', ShiftRight: 'Right Shift',
+  ControlLeft: 'Ctrl', ControlRight: 'Right Ctrl', AltLeft: 'Alt', AltRight: 'Right Alt', MetaLeft: 'Cmd', MetaRight: 'Right Cmd',
+  Enter: 'Enter', Tab: 'Tab', Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Backslash: '\\',
+  Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', CapsLock: 'Caps Lock', Backspace: 'Backspace',
+  NumpadEnter: 'Num Enter', PageUp: 'Page Up', PageDown: 'Page Down', Home: 'Home', End: 'End', Insert: 'Insert', Delete: 'Delete',
 };
+export function keyName(code) {
+  if (!code) return '';
+  let m = /^Key(.)$/.exec(code) || /^Digit(.)$/.exec(code);
+  if (m) return m[1];
+  if ((m = /^Numpad(.+)$/.exec(code))) return 'Num ' + m[1];
+  return NAMES[code] || code;
+}
+// the first key bound to an action, as a label ('' if none)
+export const keyFor = (action) => keyName((bindings[action] || []).find(Boolean));
 const keys = {};
 
 export function consume(action) {
@@ -45,13 +74,13 @@ export function initInput(canvas) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
     input.lastDevice = 'keyboard';
     const k = KEYMAP[e.code];
-    if (e.code === 'Escape' || e.code === 'KeyP') { press('pause'); e.preventDefault(); return; }
+    if (e.code === 'Escape' || k === 'pause') { press('pause'); e.preventDefault(); return; }
     if (uiBlocking()) return;
+    if (k === 'torch') { if (!e.repeat) press('torch'); e.preventDefault(); return; }
     if (k) {
       if (!e.repeat) { if (k === 'jump') press('jump'); if (k === 'use') press('use'); }
       keys[k] = true; e.preventDefault();
     }
-    if (!e.repeat && e.code === 'KeyF') press('torch');
     recompute();
   });
   addEventListener('keyup', (e) => { const k = KEYMAP[e.code]; if (k) keys[k] = false; recompute(); });
@@ -112,3 +141,5 @@ export function pollGamepad() {
   if (Math.hypot(rx, ry) > 0.35) { input.stick.x = rx; input.stick.y = -ry; input.aimMode = 'stick'; }
   recompute();
 }
+
+setKeyBindings(bindings);

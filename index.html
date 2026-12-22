@@ -26,13 +26,13 @@
 <div id="fade"><div id="fadeText"></div><div id="fadeSub"></div></div>
 
 <div id="touch" hidden>
-  <button data-k="left" class="tb" style="left:14px;bottom:22px" aria-label="Left">◀</button>
-  <button data-k="right" class="tb" style="left:94px;bottom:22px" aria-label="Right">▶</button>
-  <button data-k="duck" class="tb" style="left:54px;bottom:100px" aria-label="Duck">▼</button>
-  <button data-k="jump" class="tb big" style="right:16px;bottom:22px" aria-label="Jump">Jump</button>
-  <button data-k="use" class="tb" style="right:104px;bottom:28px" aria-label="Use">Use</button>
-  <button data-k="torch" class="tb" style="right:16px;bottom:116px" aria-label="Torch">Torch</button>
-  <button data-k="run" class="tb small" style="right:104px;bottom:110px" aria-label="Run toggle">Run</button>
+  <button data-k="left" class="tb" aria-label="Left">◀</button>
+  <button data-k="right" class="tb" aria-label="Right">▶</button>
+  <button data-k="duck" class="tb" aria-label="Duck">▼</button>
+  <button data-k="jump" class="tb big" aria-label="Jump">Jump</button>
+  <button data-k="use" class="tb" aria-label="Use">Use</button>
+  <button data-k="torch" class="tb" aria-label="Torch">Torch</button>
+  <button data-k="run" class="tb small" aria-label="Run toggle">Run</button>
 </div>
 
 <section id="menu" class="menu" hidden>
@@ -87,23 +87,34 @@
     <p class="small">Dark is the default. If you can't make out the room's shapes, turn brightness up.</p>
     <button class="alt back">Back</button>
   </div>
-  <div class="panel" id="controlsPanel" hidden>
+  <div class="panel wide" id="controlsPanel" hidden>
     <h2>Controls</h2>
-    <dl>
-      <dt>A / D</dt><dd>walk (hold Shift to run)</dd>
-      <dt>Space</dt><dd>jump (hold for higher)</dd>
-      <dt>S</dt><dd>duck and creep quietly</dd>
-      <dt>Mouse</dt><dd>aim the torch</dd>
-      <dt>F or click</dt><dd>torch on / off</dd>
-      <dt>E</dt><dd>use, read, pull (hold E and walk away from a crate)</dd>
-      <dt>Esc / P</dt><dd>pause</dd>
-      <dt>Gamepad</dt><dd>left stick move, right stick aim, A jump, B duck, X use, RB / Y torch, LB run, Start pause</dd>
-      <dt>Touch</dt><dd>on-screen buttons; drag anywhere else to aim</dd>
-    </dl>
+    <div class="csec" id="touchSec">
+      <h3>Touch screen</h3>
+      <p class="small">Drag the on-screen buttons wherever suits your thumbs, and make each one bigger or smaller. Drag anywhere else on the screen to aim the torch.</p>
+      <button class="alt" id="btnTouchEdit">Move touch buttons</button>
+    </div>
+    <div class="csec" id="keySec">
+      <h3>Keyboard</h3>
+      <p class="small">Click a key to change it, then press the new key. Each action can have up to three keys. Esc always pauses; the mouse aims the torch and a click turns it on and off.</p>
+      <div id="keyTable"></div>
+      <p class="small" id="keyMsg" aria-live="polite"></p>
+      <button class="alt" id="btnKeysReset">Reset keys</button>
+    </div>
+    <div class="csec">
+      <h3>Gamepad</h3>
+      <p class="small">Left stick move, right stick aim, A jump, B duck, X use, RB / Y torch, LB run, Start pause.</p>
+    </div>
     <button class="alt back">Back</button>
   </div>
 </section>
 
+<div id="touchEdit" hidden>
+  <p><b>Move the buttons</b><br><span class="small">Drag a button to move it. Tap one to pick it, then change its size.</span></p>
+  <label><span>Size: <b id="teName">Jump</b></span><input type="range" id="teSize" min="0.6" max="1.8" step="0.05"></label>
+  <label><span>See-through</span><input type="range" id="teOpacity" min="0.25" max="1" step="0.05"></label>
+  <div class="row"><button class="alt" id="teSwap">Swap sides</button><button class="alt" id="teReset">Reset</button><button class="go" id="teDone">Done</button></div>
+</div>
 <section id="note" class="modal" hidden><div class="paper"><h3 id="noteTitle"></h3><p id="noteBody"></p><button class="alt" id="noteClose">Close</button></div></section>
 <section id="ending" class="modal" hidden><div class="endcard"><h2 id="endTitle"></h2><p id="endText"></p><p id="endStats" class="small"></p><button class="go" id="endBtn">Return to the title</button></div></section>
 <div id="nogl" hidden><p>Your browser couldn't start WebGL, which this game needs. Try another browser, or turn on hardware acceleration.</p></div>
