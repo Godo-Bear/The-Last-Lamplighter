@@ -1,11 +1,11 @@
 // Story notes found around the hotel. Names are of missing guests (all invented).
 export const NOTES = {
-  'tag': { title: 'A laundry tag', body: 'Room 9. One small blue raincoat, child\'s. Owner not found. Do not return to sender.' },
+  'tag': { title: 'A laundry tag', body: 'Room 9. One small green jacket, child\'s, much patched. Owner not found. Do not return to sender.' },
   'list': { title: 'Laundry list, in a careful hand', body: 'Sheets: 212. Pillowcases: 400. Lights: 211.\n\nThe Caretaker says the count must be even before the season can end. One more.' },
   'apron': { title: 'Note pinned to an apron', body: 'Cook — the new girl says she saw a little light walking about the drying room after midnight. Told her it was moths. Told her to keep her lamp turned down. — M.' },
   'menu': { title: 'Tonight\'s menu', body: 'Soup of the day.\nSoup of the night.\nSoup.\n\n(Scrawled underneath:) he can smell a candle through two walls.' },
   'receipt': { title: 'A dumbwaiter receipt', body: 'Sent up to the Lamp Room: 3 hand lanterns, 1 bicycle lamp, 1 lighthouse bulb (cracked), 1 child\'s torch, brass. Received: everything but the torch.' },
-  'drawing': { title: 'A crayon drawing', body: 'A tall man with a lampshade head, holding many little suns on strings. One of the suns has a blue coat and two orange dots for eyes.' },
+  'drawing': { title: 'A crayon drawing', body: 'A tall man with a lampshade head, holding many little suns on strings. One of the suns has a green coat, a cap with goggles and two brown dots for eyes.' },
   'tickets': { title: 'Music box ticket', body: 'ADMIT ONE to the Dancing Hour. The dancers turn in the order of the picture. They do not like to be watched out of turn.' },
   'keeper': { title: 'A page from the Doll Keeper\'s ledger', body: 'Dolls mended: 31. Dolls who ran off: 2 (they are always the lit ones).\nNote to self — she cannot bear the light on her face. Keep the nursery dark.' },
   'flood': { title: 'Maintenance notice', body: 'The boiler pipes have burst AGAIN. Guests are asked not to swim in the basement. Something has been eating the mops.' },
