@@ -2,7 +2,9 @@
   // Cloudflare Workers: serves the built game (./dist) as static assets.
   // No Worker script and no secrets: everything runs in the player's browser.
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "last-lamplighter",
+  "name": "the-last-lamplighter",
+  // build the game before every deploy, so `npx wrangler deploy` works on its own
+  "build": { "command": "npm run build" },
   "compatibility_date": "2026-12-15",
   "assets": {
     "directory": "./dist",

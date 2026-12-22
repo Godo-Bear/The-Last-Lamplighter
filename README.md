@@ -122,7 +122,7 @@ npm run deploy
    - **Root directory:** leave empty (the repository root)
 3. Save and deploy. Each push to the production branch (`main`) then builds and deploys the game. Pushes to other branches can make preview versions if you turn that on.
 
-The Worker name comes from `wrangler.jsonc` (`last-lamplighter`). It has to match the Worker name in the dashboard.
+The Worker name comes from `wrangler.jsonc` (`the-last-lamplighter`). It has to match the Worker name in the dashboard, or the deploy step fails. `wrangler deploy` also runs `npm run build` itself (the `build` setting in `wrangler.jsonc`), so a deploy works even if the dashboard's build command is left empty.
 
 ## Credits
 
