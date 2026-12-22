@@ -289,7 +289,7 @@ export function createKit(lv) {
     const geo = new THREE.PlaneGeometry(x1 - x0, 9, Math.ceil((x1 - x0) * 1.2), 6);
     const wt = mesh(geo, wm, (x0 + x1) / 2, y, -1.6, undefined, false); wt.rotation.x = -PI / 2; wt.receiveShadow = true;
     const deep = box(x1 - x0, 6, 9, basic(0x020606), (x0 + x1) / 2, y - 3.2, -1.6); deep.castShadow = false;
-    const wobj = { x0, x1, y, geo };
+    const wobj = { x0, x1, y, geo, mesh: wt, deep };
     lv.waters.push(wobj);
     add(() => {
       const a = geo.attributes.position;

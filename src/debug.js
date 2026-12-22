@@ -53,8 +53,12 @@ export const S = {
   torch: (on) => ({ name: `torch ${on}`, tick() { const P = game.P; if (P.has && P.torch !== on) press('torch'); return true; } }),
   wait: (sec) => ({ name: `wait ${sec}`, timeout: sec + 5, tick(t) { release(); keys.duck = !!t.duckHold; t.w = (t.w || 0) + DT; return t.w >= sec; } }),
   waitDuck: (sec) => ({ name: `waitDuck ${sec}`, timeout: sec + 5, tick(t) { release(); keys.duck = true; t.w = (t.w || 0) + DT; return t.w >= sec; } }),
-  until: (fn, timeout = 20, desc = 'condition', o = {}) => ({ name: `until ${desc}`, timeout, tick() { if (!o.keep) release(); if (o.duck) keys.duck = true; return !!fn(game, ctx); } }),
-  hold: (k, sec) => ({ name: `hold ${Object.keys(k)}`, timeout: sec + 5, tick(t) { release(); Object.assign(keys, k); t.w = (t.w || 0) + DT; if (t.w >= sec) { release(); return true; } return false; } }),
+  until: (fn, timeout = 20, desc = 'condition', o = {}) => ({ name: `until ${desc}`, timeout, tick() {
+    if (!o.keep) release(); if (o.duck) keys.duck = true;
+    if (o.track) { const dx = o.track() - game.P.x; keys.right = dx > 0.15; keys.left = dx < -0.15; }
+    return !!fn(game, ctx);
+  } }),
+  hold: (k, sec, until) => ({ name: `hold ${Object.keys(k)}`, timeout: sec + 5, tick(t) { release(); Object.assign(keys, k); t.w = (t.w || 0) + DT; if (t.w >= sec || (until && until(game, ctx))) { release(); return true; } return false; } }),
   use: () => ({ name: 'use', tick() { press('use'); return true; } }),
   call: (fn, desc = 'call') => ({ name: desc, tick() { fn(game, ctx); return true; } }),
   cp: (i) => ({ name: `cp ${i}`, cpMarker: i, tick() { return true; } }),
