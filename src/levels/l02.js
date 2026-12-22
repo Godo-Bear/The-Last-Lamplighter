@@ -4,13 +4,14 @@ import { ctx } from '../ctx.js';
 
 export default {
   id: 'l02', name: 'Wash Day', area: 'laundry', areaName: 'The Laundry',
-  len: 112, fog: 0x0b1615, fogDensity: 0.03, hemi: 0x7fa49a, hemiI: 0.1,
+  len: 112, pre: 36, fog: 0x0b1615, fogDensity: 0.03, hemi: 0x7fa49a, hemiI: 0.1,
   build(k, cp) {
     const { props, M, P, C, box, cyl, ball, group, torus } = k;
     const wall = P('#56705f', '#43594b', 'bigtile', { stain: 7, peel: 6, plaster: '#a3ad96' });
     const fl = P('#5d5a4a', '#353329', 'check', { rough: 0.55 });
     k.shell({ len: 112, wall, wainscot: P('#2f4740', '#1a2925', 'wainscot') });
     k.floor(-6, 14, fl); k.floor(30, 38, fl); k.floor(56, 118, fl);
+    k.prelude(fl);
 
     // lights
     k.lamp(4, 6.5, { i: 0.8, flicker: true });
@@ -41,7 +42,8 @@ export default {
     k.ride({ from: [15.2, 2.5], to: [28.8, 2.5], w: 2.2, wake: r1, speed: 2.1, back: 2.4, vis: bvis, wakeFollow: [0, 4.2], onMove: (r, dt) => { wh.rotation.z -= r.moving * dt * 6; } });
     k.block(30, 38, 0, 2.5, P('#6a5a3a', '#3a2a1a', 'plank'), { d: 3 });
     k.spark(22.6, 4.95, 1);
-    props.laundryPile(34, 2.5, -0.6, 4, 0.7);
+    props.laundryPile(34, 2.5, -0.4, 4, 0.7);
+    k.solid(33.3, 34.7, 2.5, 3.05, { soft: true });
 
     // ---- 38-56: three swaying sheets, three moving shadows
     k.darkPit(38, 53.8);
@@ -53,7 +55,8 @@ export default {
     }, { cord: false, sway: 0.9, swaySpeed: 1.1, swayPh: ph, r: 0.75, down: 0.35 }));
     k.flag('sheets', L);
     k.block(53.8, 64, 0, 2.6, P('#6a5a3a', '#3a2a1a', 'plank'), { d: 3 });
-    props.basket(60, 2.6, -0.5, 1.1, 1.3);
+    props.basket(60, 2.6, -0.3, 1.1, 1.3);
+    k.solid(58.9, 61.1, 2.6, 4.05);
 
     // ---- 64-100: the Laundress listens
     k.line(60, 104, 8.6, -0.4);

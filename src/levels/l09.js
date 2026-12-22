@@ -6,13 +6,14 @@ import { ctx } from '../ctx.js';
 
 export default {
   id: 'l09', name: 'The Doll Keeper', area: 'toys', areaName: 'The Toy Room',
-  len: 108, fog: 0x0e0a14, fogDensity: 0.03, hemi: 0x9080b0, hemiI: 0.09, rim: 0xa090c0,
+  len: 108, pre: 36, fog: 0x0e0a14, fogDensity: 0.03, hemi: 0x9080b0, hemiI: 0.09, rim: 0xa090c0,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, cone, group, torus } = k;
     const wall = P('#3a3050', '#b8a058', 'stars', { stain: 8, peel: 6, plaster: '#a8a090' });
     const fl = P('#5a3e2a', '#3a2818', 'plank');
     k.shell({ len: 108, wall, wainscot: P('#2a2238', '#16101e', 'wainscot') });
     k.floor(-6, 34, fl); k.floor(37, 114, fl);
+    k.prelude(fl);
 
     k.lamp(4, 7.5, { i: 0.6, c: 0xffc0a0, flicker: true });
     k.lamp(26, 10, { i: 0.4, flicker: true });
@@ -29,7 +30,7 @@ export default {
     k.spark(8, 0.45, 1);
 
     // ---- 12-50: the chase
-    const keeper = k.keeper({ x: -20, on: false, speed: 4.4, slow: 0.5 });
+    const keeper = k.keeper({ x: -80, on: false, speed: 4.4, slow: 0.5 });
     k.flag('keeper', keeper);
     k.trig(14, () => {
       keeper.on = true; keeper.x = ctx.P.x - 9; keeper.state = 'chase';

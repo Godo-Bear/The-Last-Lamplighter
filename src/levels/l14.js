@@ -11,16 +11,17 @@ export function roofBackdrop(k, len) {
   const moon = ball(3.2, new THREE.MeshBasicMaterial({ color: 0xcfd8e0, fog: false }), len * 0.7, 26, -58, undefined, 20, 14);
   moon.castShadow = false;
   const far = C(0x05070b, 1);
-  for (let x = -40, i = 0; x < len + 40; i++) {
+  const x0 = k.lv.x0 || 0;
+  for (let x = x0 - 40, i = 0; x < len + 40; i++) {
     const w = 6 + ((i * 37) % 9), h = 4 + ((i * 53) % 11);
     const b = box(w, h, 2, far, x + w / 2, h / 2 - 6, -34 - (i % 3) * 4); b.castShadow = false;
     if (i % 3 === 0) { const c = box(0.8, 2, 0.8, far, x + w * 0.3, h - 5, -34 - (i % 3) * 4); c.castShadow = false; }
     for (let j = 0; j < 3; j++) if ((i * 7 + j * 3) % 5 === 0) box(0.5, 0.7, 0.05, new THREE.MeshBasicMaterial({ color: 0xffb060, fog: false, transparent: true, opacity: 0.5 }), x + 1 + j * 1.6, h - 7.5 - j, -32.9 - (i % 3) * 4).castShadow = false;
     x += w + 1 + ((i * 13) % 4);
   }
-  k.solid(-6, 0, -6, 40, { block: true });
+  k.solid(x0 - 6, x0, -6, 40, { block: true });
   k.solid(len, len + 6, -6, 40, { block: true });
-  box(6, 30, 10, far, -3, 11, -1.6).castShadow = false;
+  box(6, 30, 10, far, x0 - 3, 11, -1.6).castShadow = false;
   box(6, 30, 10, far, len + 3, 11, -1.6).castShadow = false;
   k.lv.len = len;
 }
@@ -49,7 +50,7 @@ export function rain(k, len) {
 
 export default {
   id: 'l14', name: 'Rooftops', area: 'roof', areaName: 'The Roof',
-  len: 108, fog: 0x0a1018, fogDensity: 0.022, hemi: 0x6a7a9a, hemiI: 0.12, rim: 0x8a9ac0,
+  len: 108, pre: 36, fog: 0x0a1018, fogDensity: 0.022, hemi: 0x6a7a9a, hemiI: 0.12, rim: 0x8a9ac0,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, group } = k;
     roofBackdrop(k, 108);
@@ -57,6 +58,7 @@ export default {
     const slate = P('#3a3e46', '#22252a', 'tile', { stain: 4 });
     const brick = P('#5a3a30', '#3a2420', 'brick', { stain: 6 });
     const roof = (x0, x1, top) => { k.block(x0, x1, -6, top, slate, { d: 4 }); box(x1 - x0, 0.15, 4.2, M.iron, (x0 + x1) / 2, top - 0.04, 0); };
+    k.prelude(null, { ground: (a, b) => roof(a, b, 0) });
     const chimney = (x0, x1, top) => {
       k.block(x0, x1, top - 4, top, brick, { d: 1.6 });
       box(x1 - x0 + 0.3, 0.2, 1.9, C(0x2a2a2a, 0.8), (x0 + x1) / 2, top + 0.05, 0);
@@ -71,8 +73,8 @@ export default {
     roof(81, 108, 2.0);
 
     k.lamp(3, 5, { i: 0.6, c: 0xffd0a0, top: 7 });
-    box(1.6, 1.4, 1.6, C(0x2a2622, 0.8), 2.2, 0.7, -0.6);
-    const hatch = box(1.6, 0.1, 1.6, M.darkwood, 2.2, 1.45, -0.6);
+    box(1.6, 1.4, 1.6, C(0x2a2622, 0.8), 2.2, 0.7, -1.6);
+    const hatch = box(1.6, 0.1, 1.6, M.darkwood, 2.2, 1.45, -1.6);
 
     // ---- 0-15: the letter and a chimney spark
     k.note(6, 0, 'caretaker');

@@ -8,7 +8,7 @@ import { moveSolid } from '../physics.js';
 
 export default {
   id: 'l12', name: 'Still Water', area: 'basement', areaName: 'The Flooded Basement',
-  len: 108, fog: 0x07100f, fogDensity: 0.036, hemi: 0x6a9aa0, hemiI: 0.085, rim: 0x6a90a8,
+  len: 108, pre: 36, fog: 0x07100f, fogDensity: 0.036, hemi: 0x6a9aa0, hemiI: 0.085, rim: 0x6a90a8,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, group, torus, mesh } = k;
     const wall = P('#34423f', '#22302c', 'brick', { stain: 14, peel: 2 });
@@ -16,6 +16,7 @@ export default {
     const wood = P('#5e4630', '#2e2014', 'plank');
     k.shell({ len: 108, wall, wainscot: P('#1e2a28', '#0e1614', 'wainscot') });
     k.floor(-6, 12, wood); k.floor(94, 114, stone);
+    k.prelude(wood);
     k.water(12, 94, -0.3, { color: 0x102624, msg: 'Something pulled you under.' });
 
     k.lamp(4, 6.5, { i: 0.55, c: 0xbfe0ff, flicker: true });
@@ -123,9 +124,9 @@ export default {
     k.block(41, 44.5, -3, 0, wood, { d: 2.4 });
 
     // spark 2: a beam above the second channel
-    k.shelf(59.4, 62.6, 1.95, M.darkwood, { d: 1.2 });
+    k.shelf(59.4, 62.6, 1.75, M.darkwood, { d: 1.2 }); // low enough to reach from the raft at any bob
     for (const x of [59.6, 62.4]) cyl(0.08, 0.08, 9.6, M.iron, x, 7.0, -0.5, undefined, 6);
-    k.spark(61.4, 2.6, 2);
+    k.spark(61.4, 2.4, 2);
 
     // ---- the end dock and the plank walk
     k.block(73, 80, -3, 0, wood, { d: 2.4 });
@@ -164,7 +165,7 @@ export default {
       ride('r2', () => f().r2.x + 1.5 > 48.6, 'raft to duct 2'),
       ride('r2', () => f().r2.x + 1.5 > 56.4, 'under duct 2', { duck: true }),
       ride('r2', () => ctx.P.x > 59.9, 'raft to beam'), S.jump(0, { hold: 0.45 }),
-      S.until((g) => g.P.ground && g.P.y > 1.8, 2, 'on the beam'), S.go(61.4),
+      S.until((g) => g.P.ground && g.P.y > 1.6, 2, 'on the beam'), S.go(61.4),
       S.aimRel(-6, 0), S.use(), S.wait(1.2),
       S.until(() => f().r2.x + 1.5 > 62.3, 10, 'raft below'), S.go(63.1),
       ride('r2', () => f().r2.x >= 70, 'raft 2 docks'),

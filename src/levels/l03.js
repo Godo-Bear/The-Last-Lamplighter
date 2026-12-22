@@ -5,13 +5,14 @@ import { ctx } from '../ctx.js';
 
 export default {
   id: 'l03', name: 'Lights Out', area: 'laundry', areaName: 'The Laundry',
-  len: 104, fog: 0x0a1314, fogDensity: 0.03, hemi: 0x7f9aa4, hemiI: 0.1,
+  len: 104, pre: 36, fog: 0x0a1314, fogDensity: 0.03, hemi: 0x7f9aa4, hemiI: 0.1,
   build(k, cp) {
     const { props, M, P, C, box, cyl, ball, group, torus } = k;
     const wall = P('#4a5f60', '#3a4c4d', 'pinstripe', { stain: 8, peel: 6, plaster: '#a4a898' });
     const fl = P('#4a4a42', '#2a2a24', 'bigtile', { rough: 0.6 });
     k.shell({ len: 104, wall, wainscot: P('#2a3a3a', '#141e1e', 'wainscot') });
     k.floor(-6, 110, fl);
+    k.prelude(fl);
 
     k.lamp(5, 6.5, { i: 0.8 });
     k.lamp(30, 10, { i: 0.45, flicker: true });
@@ -38,7 +39,10 @@ export default {
     k.block(34, 35.5, 0, 1.8, P('#7a5c3c', '#2c1c10', 'plank'), { d: 1.6 });
     k.block(36, 39, 0, 3.6, P('#5a4a3a', '#2a1e14', 'plank'), { d: 2.6 });
     k.spark(37.6, 4.5, 1);
-    props.basket(44.8, 0, 0.2, 1.6, 2.3);
+    // a big empty basket: climb in to hide, climb out the far side
+    props.basket(44.8, 0, 0.2, 1.6, 2.3, false);
+    props.laundryPile(44.8, 0, 0.2, 3, 0.5);
+    k.solid(43.2, 43.68, 0, 2.3, { soft: true }); k.solid(45.92, 46.4, 0, 2.3, { soft: true });
     k.cover(43.2, 46.4);
     props.washer(55, 0, -4.4, 4, 4.4);
 

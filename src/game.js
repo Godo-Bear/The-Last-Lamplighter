@@ -71,7 +71,7 @@ export function initGame(r) {
 }
 
 // ------------------------------------------------------------------ loading
-export function loadLevel(index, cp = 0) {
+export function loadLevel(index, cp = 0, opts = {}) {
   const def = LEVELS[index];
   if (game.lv) { R.scene.remove(game.lv.group); disposeTree(game.lv.group); }
   reseed(1000 + index * 97 + cp * 13);
@@ -86,6 +86,9 @@ export function loadLevel(index, cp = 0) {
   def.build(k, cp);
   const c = lv.cps[cp] || lv.cps[0];
   P.x = c[0]; P.y = c[1] + 0.02; P.face = c[2] ?? 1;
+  // a fresh start begins at the far end of the opening stretch; a respawn at
+  // the first checkpoint does not make you climb it again
+  if (cp === 0 && !opts.respawn && lv.x0 < 0) { P.x = lv.x0 + 2; P.y = 0.02; P.face = 1; }
   P.dir.x = P.face; P.dir.y = 0;
   game.aimPoint = { x: P.x + P.face * 3, y: P.y + 0.8 };
   if (lv.onSpawn) lv.onSpawn(P, cp);
@@ -142,7 +145,7 @@ export function die(msg) {
 
 function respawn() {
   const cp = game.lv.cp;
-  loadLevel(game.levelIndex, cp);
+  loadLevel(game.levelIndex, cp, { respawn: true });
   ctx.bus.emit('respawn', cp);
 }
 
@@ -372,8 +375,8 @@ function camTargetX() {
   const P = game.P, lv = game.lv;
   const aspect = R.camera.aspect || 1.6;
   const halfW = Math.tan((R.camera.fov * PI) / 360) * game.look.d * aspect;
-  const margin = min(halfW * 0.85, lv.len / 2);
-  return clamp(P.x + P.face * 1.3 + P.vx * 0.25, margin - 1, lv.len - margin + 1);
+  const x0 = lv.x0 || 0, margin = min(halfW * 0.85, (lv.len - x0) / 2);
+  return clamp(P.x + P.face * 1.3 + P.vx * 0.25, x0 + margin - 1, lv.len - margin + 1);
 }
 
 let beatT = 0, fpsAcc = 0, fpsN = 0;

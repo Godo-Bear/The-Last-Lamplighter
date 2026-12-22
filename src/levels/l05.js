@@ -5,7 +5,7 @@ import { ctx } from '../ctx.js';
 
 export default {
   id: 'l05', name: "The Cook's Nose", area: 'kitchen', areaName: 'The Kitchen',
-  len: 100, fog: 0x150d09, fogDensity: 0.027, hemi: 0xb09078, hemiI: 0.1, rim: 0x8a9ab8,
+  len: 100, pre: 36, fog: 0x150d09, fogDensity: 0.027, hemi: 0xb09078, hemiI: 0.1, rim: 0x8a9ab8,
   build(k, cp) {
     const { props, M, P, C, box, cyl, ball, group, torus, cone } = k;
     const wall = P('#7f6a44', '#5f4f30', 'tile', { stain: 9, peel: 5, plaster: '#c0b490' });
@@ -13,6 +13,7 @@ export default {
     const wood = P('#6a4a30', '#3a2414', 'plank');
     k.shell({ len: 100, wall, wainscot: P('#3f241b', '#22120d', 'wainscot') });
     k.floor(-6, 106, fl);
+    k.prelude(fl);
 
     k.lamp(4, 6.5, { i: 0.7 });
     k.lamp(28, 12.5, { i: 0.35, c: 0xffa860, flicker: true });

@@ -18,12 +18,13 @@ import { createWaterThing } from '../monsters/waterthing.js';
 import * as props from './props.js';
 import { clamp, lerp, min, max, sin, cos, PI, abs, hypot, vrand, vrnd } from '../util.js';
 import { save } from '../save.js';
+import { addPrelude } from './prelude.js';
 
 export function createLevelRuntime(def, index, cp) {
   const root = new THREE.Group();
   root.name = 'level-' + def.id;
   return {
-    def, index, cp, group: root, len: def.len, killY: def.killY ?? -4,
+    def, index, cp, group: root, len: def.len, x0: def.pre ? -def.pre : 0, killY: def.killY ?? -4,
     solids: [], wakes: [], lamps: [], updates: [], trigs: [], cps: [], cpMarks: [], sparks: [], uses: [], jets: [],
     monsters: [], covers: [], hazards: [], hints: [], camZones: [], crates: [], waters: [], garlic: [], notes: [],
     exit: null, flags: {}, minX: null, beams: [], rippleTargets: [],
@@ -68,18 +69,19 @@ export function createKit(lv) {
 
   // ---------------------------------------------------------------- the room
   k.shell = (o) => {
-    const len = o.len ?? lv.len, h = o.h ?? 28;
-    const wall = box(len + 40, h, 0.5, o.wall, len / 2, h / 2 - 4, -6.6, undefined, 5); wall.castShadow = false;
-    if (o.wainscot) { const w = box(len + 40, o.wainscotH ?? 3.2, 0.3, o.wainscot, len / 2, (o.wainscotH ?? 3.2) / 2, -6.3, undefined, 4); w.castShadow = false; box(len + 40, 0.25, 0.4, M.darkwood, len / 2, o.wainscotH ?? 3.2, -6.2).castShadow = false; }
-    if (o.skirt) box(len + 40, 1.0, 0.3, o.skirt, len / 2, 0.5, -6.25).castShadow = false;
-    box(len + 40, 0.5, 0.5, o.trim || M.darkwood, len / 2, o.railY ?? 9.5, -6.25).castShadow = false; // picture rail
+    const len = o.len ?? lv.len, h = o.h ?? 28, x0 = lv.x0 || 0;
+    const W = len - x0 + 40, mx = (x0 + len) / 2; // the room runs from x0 (the opening stretch, if any) to len
+    const wall = box(W, h, 0.5, o.wall, mx, h / 2 - 4, -6.6, undefined, 5); wall.castShadow = false;
+    if (o.wainscot) { const w = box(W, o.wainscotH ?? 3.2, 0.3, o.wainscot, mx, (o.wainscotH ?? 3.2) / 2, -6.3, undefined, 4); w.castShadow = false; box(W, 0.25, 0.4, M.darkwood, mx, o.wainscotH ?? 3.2, -6.2).castShadow = false; }
+    if (o.skirt) box(W, 1.0, 0.3, o.skirt, mx, 0.5, -6.25).castShadow = false;
+    box(W, 0.5, 0.5, o.trim || M.darkwood, mx, o.railY ?? 9.5, -6.25).castShadow = false; // picture rail
     // side walls
-    k.solid(-6, 0, -6, 40, { block: true });
+    k.solid(x0 - 6, x0, -6, 40, { block: true });
     k.solid(len, len + 6, -6, 40, { block: true });
-    box(6, h, 10, o.wall, -3, h / 2 - 4, -1.6).castShadow = false;
+    box(6, h, 10, o.wall, x0 - 3, h / 2 - 4, -1.6).castShadow = false;
     box(6, h, 10, o.wall, len + 3, h / 2 - 4, -1.6).castShadow = false;
     // ceiling in darkness
-    const ceil = box(len + 40, 1, 14, C(0x060504, 1), len / 2, o.ceil ?? 18, -1.5); ceil.castShadow = false;
+    const ceil = box(W, 1, 14, C(0x060504, 1), mx, o.ceil ?? 18, -1.5); ceil.castShadow = false;
     lv.len = len;
   };
 
@@ -357,6 +359,7 @@ export function createKit(lv) {
   };
   k.camZone = (x0, x1, o) => lv.camZones.push({ x0, x1, ...o });
   k.minX = (x) => { lv.minX = x; };
+  k.prelude = (floorMat, o) => addPrelude(k, floorMat, o);
 
   // ---------------------------------------------------------------- monsters
   const addMon = (m) => { lv.monsters.push(m); if (m.lamp) lv.lamps.push(m.lamp); if (m.wake) lv.wakes.push(m.wake); add((dt) => m.update(dt)); return m; };

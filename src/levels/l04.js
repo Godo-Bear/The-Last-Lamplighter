@@ -52,7 +52,7 @@ export function toaster(k, x, y, o = {}) {
 
 export default {
   id: 'l04', name: 'Supper Service', area: 'kitchen', areaName: 'The Kitchen',
-  len: 100, fog: 0x140e0a, fogDensity: 0.028, hemi: 0xb09a80, hemiI: 0.1, rim: 0x8a9ab8,
+  len: 100, pre: 36, fog: 0x140e0a, fogDensity: 0.028, hemi: 0xb09a80, hemiI: 0.1, rim: 0x8a9ab8,
   build(k, cp) {
     const { props, M, P, C, box, cyl, ball, group, torus } = k;
     const wall = P('#8f7a4c', '#6f5f3a', 'tile', { stain: 8, peel: 4, plaster: '#c8bc98' });
@@ -60,6 +60,7 @@ export default {
     const cup = P('#5f6e64', '#38443d', 'plank');
     k.shell({ len: 100, wall, wainscot: P('#4a2a20', '#2a140f', 'wainscot') });
     k.floor(-6, 106, fl);
+    k.prelude(fl);
 
     k.lamp(3, 6, { i: 0.7, flicker: true });
     k.lamp(26, 11, { i: 0.45, c: 0xffa860 });
@@ -96,7 +97,7 @@ export default {
     toaster(k, 38.5, 4.5);
     k.block(40, 50, 0, 9.3, cup, { d: 3.2 });
     for (let i = 0; i < 4; i++) { box(2, 3.8, 0.08, P('#7d8f82', '#48584f', 'plank'), 41.2 + i * 2.35, 7, 1.62); ball(0.12, M.brass, 41.9 + i * 2.35, 6.9, 1.72); }
-    props.jar(43, 9.3, -0.9, 0.9, 2.2, 0x7a3b2c);
+    props.jar(43, 9.3, -1.9, 0.9, 2.2, 0x7a3b2c);
 
     // ---- 50-54: soup pot under a ladle's shadow
     cyl(2.2, 2.0, 7, M.iron, 52.1, 3.5, 0);

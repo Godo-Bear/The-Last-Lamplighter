@@ -6,13 +6,14 @@ import { ctx } from '../ctx.js';
 
 export default {
   id: 'l13', name: 'The Collection', area: 'lamps', areaName: 'The Lamp Room',
-  len: 104, fog: 0x140c06, fogDensity: 0.03, hemi: 0xb08a60, hemiI: 0.09, rim: 0xc09060,
+  len: 104, pre: 36, fog: 0x140c06, fogDensity: 0.03, hemi: 0xb08a60, hemiI: 0.09, rim: 0xc09060,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, group, torus } = k;
     const wall = P('#4a3426', '#d0a060', 'damask', { stain: 8, peel: 4, plaster: '#b09878' });
     const fl = P('#4a3020', '#2a1a10', 'plank');
     k.shell({ len: 104, wall, wainscot: P('#2e1e14', '#160e08', 'wainscot') });
     k.floor(-6, 110, fl);
+    k.prelude(fl);
 
     k.lamp(4, 7, { i: 0.5, flicker: true });
     k.lamp(60, 12, { i: 0.35 });

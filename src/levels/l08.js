@@ -6,13 +6,14 @@ import { moveSolid } from '../physics.js';
 
 export default {
   id: 'l08', name: 'Music Box', area: 'toys', areaName: 'The Toy Room',
-  len: 100, fog: 0x0f0b16, fogDensity: 0.028, hemi: 0x9a88b0, hemiI: 0.1, rim: 0xa090c0,
+  len: 100, pre: 36, fog: 0x0f0b16, fogDensity: 0.028, hemi: 0x9a88b0, hemiI: 0.1, rim: 0xa090c0,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, cone, group, torus, lathe } = k;
     const wall = P('#40355a', '#c0a858', 'moons', { stain: 6, peel: 5, plaster: '#a8a090' });
     const fl = P('#5a3e2a', '#3a2818', 'plank');
     k.shell({ len: 100, wall, wainscot: P('#2a2238', '#16101e', 'wainscot') });
     k.floor(-6, 106, fl);
+    k.prelude(fl);
 
     k.lamp(4, 8, { i: 0.65, c: 0xffc0a0 });
     k.lamp(26, 11.5, { i: 0.7 });

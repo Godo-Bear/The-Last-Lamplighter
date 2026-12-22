@@ -9,13 +9,15 @@ import { rain } from './l14.js';
 
 export default {
   id: 'l15', name: 'The Great Lantern', area: 'roof', areaName: 'The Roof',
-  len: 80, fog: 0x0c0c14, fogDensity: 0.022, hemi: 0x8a8090, hemiI: 0.1, rim: 0xb0a080,
+  len: 80, pre: 36, fog: 0x0c0c14, fogDensity: 0.022, hemi: 0x8a8090, hemiI: 0.1, rim: 0xb0a080,
   endingFade: 9,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, group, torus, mesh } = k;
     const brick = P('#4a3830', '#2a1c18', 'brick', { stain: 8 });
     k.shell({ len: 80, wall: brick, ceil: 24, railY: 15 });
-    k.floor(-6, 14.8, P('#3a3634', '#22201e', 'stone'));
+    const stoneFl = P('#3a3634', '#22201e', 'stone');
+    k.floor(-6, 14.8, stoneFl);
+    k.prelude(stoneFl, { theme: 'lamps' });
     k.block(14.8, 17.3, -4, -0.6, P('#2a2624', '#161412', 'stone'), { d: 2.4 });
     rain(k, 80);
 

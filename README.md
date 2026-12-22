@@ -52,7 +52,7 @@ npm run preview
 | The Flooded Basement | 10 Leaks · 11 Looking Glass · 12 Still Water | drips that soak the torch, floating crates, a flood valve, mirror beams, rafts and a thing that follows ripples |
 | The Lamp Room and the Roof | 13 The Collection · 14 Rooftops · 15 The Great Lantern | luring the Caretaker with sconces, a rooftop chase in the rain, the choice and the endings |
 
-Each level has two to four checkpoints, two hidden sparks and a story note. Progress, sparks, notes, endings and settings are saved in the browser's localStorage. If storage is blocked, the game still runs but forgets progress when the page closes.
+Every level opens with a stretch of giant, solid household things (laundry baskets, pots, toy blocks, crates, chimneys) that you have to jump at and climb over: jump at anything too tall and keep pushing toward it to pull yourself up. Big props in the rest of the levels are solid too. Each level has two to four checkpoints, two hidden sparks and a story note. Progress, sparks, notes, endings and settings are saved in the browser's localStorage. If storage is blocked, the game still runs but forgets progress when the page closes.
 
 Settings cover brightness, volume, music, shadow quality, overall quality, hints and camera shake. If you are stuck for a minute, a hint appears (you can turn hints off).
 
@@ -68,6 +68,7 @@ src/player/wick.js    the player character model and animation
 src/monsters/         the Caretaker, Cook, Laundress, Doll Keeper and toys, water thing
 src/levels/l01..l15   one file per level, each with its build and its bot solution
 src/levels/kit.js     building blocks the levels share
+src/levels/prelude.js the climbing stretch at the start of every level
 src/audio.js          all sound, synthesised with the Web Audio API
 src/ui/ui.js          menus, HUD, notes, death cards, endings, touch buttons
 src/debug.js          window.LL, the hook the test bot uses
@@ -92,6 +93,7 @@ npm test
 - every level played from the start, with both sparks and every checkpoint, and then again from each checkpoint
 - all fifteen levels in a row on a fresh save, collecting all thirty sparks and reaching the secret ending
 - the other two endings
+- the climbing stretch: it starts every level, walking into a big prop stops you, and dying after the first checkpoint does not send you back to climb it again
 - death and respawn at every checkpoint of every level (respawn takes about 1.3 seconds)
 - checks that the monsters can catch you (standing still in the roof chase, walking on the planks above the water thing, a lit torch in front of the Caretaker)
 - the title menu, settings, keyboard play and pause, with no console errors or warnings

@@ -7,7 +7,7 @@ import { moveSolid } from '../physics.js';
 
 export default {
   id: 'l06', name: 'Dumbwaiter', area: 'kitchen', areaName: 'The Kitchen',
-  len: 100, fog: 0x120c09, fogDensity: 0.03, hemi: 0xa08a70, hemiI: 0.09, rim: 0x8a9ab8,
+  len: 100, pre: 36, fog: 0x120c09, fogDensity: 0.03, hemi: 0xa08a70, hemiI: 0.09, rim: 0x8a9ab8,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, group, torus, mesh } = k;
     const wall = P('#5f4f3a', '#45382a', 'plank', { stain: 9, peel: 3 });
@@ -15,6 +15,7 @@ export default {
     const wood = P('#6a4a30', '#3a2414', 'plank');
     k.shell({ len: 100, wall, wainscot: P('#3a2a1e', '#1a120c', 'wainscot') });
     k.floor(-6, 106, fl);
+    k.prelude(fl);
 
     k.lamp(3, 6.2, { i: 0.65, flicker: true });
     k.lamp(27, 13, { i: 0.5 });
@@ -28,7 +29,7 @@ export default {
     for (let i = 0; i < 8; i++) props.jar(1 + i * 1.1, 3.08 + (i % 4) * 1.6, -1.6, 0.35 + (i % 3) * 0.1, 0.8 + (i % 2) * 0.3, [0x6a3a1a, 0x3a5a2a, 0x8a6a2a, 0x5a2a3a][i % 4]);
     k.note(5, 0, 'receipt');
     k.block(10, 16, 1.0, 3.4, wood, { d: 2.6 });
-    for (let i = 0; i < 4; i++) props.jar(10.6 + i * 1.5, 3.4, -0.3, 0.5, 1.2, [0x8a3a2a, 0x4a6a3a, 0x7a5a2a, 0x3a3a5a][i]);
+    for (let i = 0; i < 4; i++) props.jar(10.6 + i * 1.5, 3.4, -1.0, 0.5, 1.2, [0x8a3a2a, 0x4a6a3a, 0x7a5a2a, 0x3a3a5a][i]);
     k.spark(14.6, 0.45, 1);
 
     // ---- 20-40: the dumbwaiter
@@ -73,7 +74,8 @@ export default {
       place();
     });
     k.block(32.2, 40, 0, H, wood, { d: 3 });
-    props.basket(37, H, -0.6, 1, 1.2);
+    props.basket(37, H, -0.4, 1, 1.2);
+    k.solid(36, 38, H, H + 1.35);
 
     // ---- 40-88: the cleaver chase
     for (const [x, h, w] of [[52, 1.0, 1.2], [61, 1.4, 1.4], [70, 1.0, 1.2], [78, 1.3, 1.4]]) {

@@ -5,13 +5,14 @@ import { ctx } from '../ctx.js';
 
 export default {
   id: 'l10', name: 'Leaks', area: 'basement', areaName: 'The Flooded Basement',
-  len: 108, fog: 0x081214, fogDensity: 0.034, hemi: 0x6a9aa0, hemiI: 0.09, rim: 0x6a90a8,
+  len: 108, pre: 36, fog: 0x081214, fogDensity: 0.034, hemi: 0x6a9aa0, hemiI: 0.09, rim: 0x6a90a8,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, group, torus } = k;
     const wall = P('#3c4a48', '#2a3634', 'brick', { stain: 12, peel: 3 });
     const stone = P('#4a4e4a', '#2e322e', 'stone');
     k.shell({ len: 108, wall, wainscot: P('#22302e', '#121a18', 'wainscot') });
     k.floor(-6, 10.2, stone); k.floor(84, 114, stone);
+    k.prelude(stone);
 
     k.lamp(4, 6.5, { i: 0.6, c: 0xbfe0ff, flicker: true });
     k.lamp(24, 9.5, { i: 0.4 });

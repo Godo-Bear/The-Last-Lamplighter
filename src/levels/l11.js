@@ -7,13 +7,14 @@ import { castBeam, beamHits, torchOn, hand } from '../light.js';
 
 export default {
   id: 'l11', name: 'Looking Glass', area: 'basement', areaName: 'The Flooded Basement',
-  len: 104, fog: 0x081214, fogDensity: 0.032, hemi: 0x6a9aa0, hemiI: 0.09, rim: 0x6a90a8,
+  len: 104, pre: 36, fog: 0x081214, fogDensity: 0.032, hemi: 0x6a9aa0, hemiI: 0.09, rim: 0x6a90a8,
   build(k, cp) {
     const { props, M, P, C, E, box, cyl, ball, group, torus, mesh } = k;
     const wall = P('#3c4a48', '#2a3634', 'brick', { stain: 12, peel: 3 });
     const stone = P('#4a4e4a', '#2e322e', 'stone');
     k.shell({ len: 104, wall, wainscot: P('#22302e', '#121a18', 'wainscot') });
     k.floor(-6, 110, stone);
+    k.prelude(stone);
     k.water(-6, 110, -0.02, { deadly: false, color: 0x10282a });
 
     k.lamp(4, 6.5, { i: 0.55, c: 0xbfe0ff });
@@ -44,6 +45,7 @@ export default {
     // ---- 16-40: the projector, three mirrors and the crystal
     k.block(17.6, 20.4, 0, 1.6, stone, { d: 2.4 });
     const proj = group(19.6, 2.2, 0);
+    k.solid(19.0, 20.1, 1.6, 2.65); // the projector is solid: climb over it
     cyl(0.4, 0.3, 1.2, M.brass, 0, 0, 0, proj, 14).rotation.z = Math.PI / 2;
     const lensP = mesh(new THREE.CircleGeometry(0.32, 16), E(0xdff0ff, 2), 0.61, 0, 0, proj, false); lensP.rotation.y = Math.PI / 2;
     k.practical(20.3, 2.2, 0.5, 0.6, 0xcfe8ff);

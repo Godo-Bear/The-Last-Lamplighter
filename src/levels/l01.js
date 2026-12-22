@@ -2,13 +2,14 @@
 // Waking up, finding the torch, the first wake, the first shadow step.
 export default {
   id: 'l01', name: 'Lost and Found', area: 'laundry', areaName: 'The Laundry',
-  len: 92, fog: 0x0a1514, fogDensity: 0.03, hemi: 0x7fa49a, hemiI: 0.1, startsWithTorch: false,
+  len: 92, pre: 36, fog: 0x0a1514, fogDensity: 0.03, hemi: 0x7fa49a, hemiI: 0.1, startsWithTorch: false,
   build(k, cp) {
     const { props, M, P, C, box, cyl, ball, group, torus } = k;
     const wall = P('#4f6e65', '#3d5a52', 'tile', { stain: 6, peel: 5, plaster: '#9aa894' });
     const fl = P('#5d5a4a', '#353329', 'check', { rough: 0.55 });
     k.shell({ len: 92, wall, wainscot: P('#2f4740', '#1a2925', 'wainscot'), trim: M.darkwood });
     k.floor(-6, 40, fl); k.floor(48, 98, fl);
+    k.prelude(fl);
     k.darkPit(40, 48);
 
     // ---- lights: a few weak practicals to read the room by
@@ -22,7 +23,8 @@ export default {
     k.window(86, 8.5, 3.6, 5, { i: 0.4, shaft: 0.03 });
 
     // ---- 0-14: waking up, first jumps
-    props.laundryPile(2.2, 0, -0.2, 7, 1.1);
+    props.laundryPile(-3.2, 0, -0.2, 7, 1.1);
+    k.solid(-4.3, -2.1, 0, 0.75, { soft: true }); // you climb over the laundry, not through it
     props.basket(-1, 0, -3.6, 1.6, 2.4);
     props.basket(5.5, 0, -4.2, 1.3, 2);
     const soap1 = P('#a8573f', '#d9c08f', 'stripe'), soap2 = P('#c2a75a', '#7d3f2f', 'damask');
@@ -63,7 +65,8 @@ export default {
     }, { cord: false });
     k.sheet(51, 5.5, 3.6, 4, -3.4);
     k.block(48, 58, 0, 2.8, P('#5a4a3a', '#2a1e14', 'plank'), { d: 3.4 });
-    props.basket(52, 2.8, -0.4, 1.1, 1.4);
+    props.basket(52, 2.8, -0.2, 1.1, 1.4);
+    k.solid(50.9, 53.1, 2.8, 4.25);
 
     // ---- 58-77: two-step shadow, the dresser, a hidden wardrobe top
     k.line(56, 80, 8.3, 0);
@@ -116,14 +119,17 @@ export default {
 
     // story beats
     if (cp === 0) {
-      k.trig(2.05, () => ctx().cutscene([
-        { cam: { x: 3, y: 1.6, d: 7 }, dur: 0.1 },
+      const s0 = k.lv.x0; // the level starts at the far end of the opening stretch
+      k.trig(s0 + 2.05, () => ctx().cutscene([
+        { cam: { x: s0 + 3, y: 1.6, d: 7 }, dur: 0.1 },
         { wait: 1.4, say: ['Wick woke up alone, in a hotel built for giants.', 4] },
-        { cam: { x: 8, y: 3, d: 15.5 }, dur: 1.3 },
+        { cam: { x: s0 + 8, y: 3, d: 15.5 }, dur: 1.3 },
         { release: true, wait: 0.01, lock: false },
       ]));
-      k.say(3.5, 'It is very dark, and you are very small. Walk with A and D.', 5);
-      k.say(8, 'Space to jump. Hold it to jump higher.', 4);
+      k.say(s0 + 3.5, 'It is very dark, and you are very small. Walk with A and D.', 5);
+      k.say(s0 + 5.2, 'Space to jump. Hold it to jump higher.', 4);
+      k.say(s0 + 11, 'Too tall to jump over? Jump at it and keep pushing to pull yourself up.', 6);
+      k.say(8, 'More soap. Up and over.', 3);
     }
     k.say(24, 'A brass ring. Stand in the basket and shine your torch on it.', 6);
     k.say(26.9, 'Something glints in the dark under the shelf. Hold S to duck and creep.', 5, { y1: 1 });
@@ -139,6 +145,7 @@ export default {
     });
     k.update(() => { if (ct.on && ct.x < 70) ct.on = false; });
 
+    k.hint(k.lv.x0, -2, 'Jump at the edge of anything too tall and keep holding toward it to climb up.');
     k.hint(23, 28, 'Stand in the wicker basket, then aim the torch straight up at the brass ring on the pulley.');
     k.hint(38, 48, 'Aim at the clothes peg over the gap. While it is lit, its shadow is a bridge. Keep aiming as you walk.');
     k.hint(58, 70, 'Light the hanging cloth. Its shadow makes two steps. Jump from one to the next.');
