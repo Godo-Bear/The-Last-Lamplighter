@@ -52,7 +52,7 @@ export function createWaterThing(o) {
       w.x = clamp(w.x + w.v * dt, w.minX, w.maxX);
       if (abs(w.v) > 0.1) w.face = sign(w.v);
       w.rise = max(0, w.rise - dt * 2);
-      if (onWater && abs(dx) < 1.3 && w.interest > 0.2) { w.state = 'strike'; w.t = 0; sfxs.gurgle(w.x); }
+      if (onWater && abs(dx) < 1.3 && w.interest > 0.2 && abs(w.tx - P.x) < 2.5) { w.state = 'strike'; w.t = 0; sfxs.gurgle(w.x); }
       w.alert = clamp(w.interest * (onWater ? 1 - abs(dx) / 10 : 0.3), 0, 0.9);
     } else if (w.state === 'strike') {
       w.alert = 1; w.rise = min(1, w.rise + dt * 3);

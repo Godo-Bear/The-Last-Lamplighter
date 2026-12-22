@@ -55,7 +55,7 @@ export const S = {
   waitDuck: (sec) => ({ name: `waitDuck ${sec}`, timeout: sec + 5, tick(t) { release(); keys.duck = true; t.w = (t.w || 0) + DT; return t.w >= sec; } }),
   until: (fn, timeout = 20, desc = 'condition', o = {}) => ({ name: `until ${desc}`, timeout, tick() {
     if (!o.keep) release(); if (o.duck) keys.duck = true;
-    if (o.track) { const dx = o.track() - game.P.x; keys.right = dx > 0.15; keys.left = dx < -0.15; }
+    if (o.track) { const dx = o.track() - game.P.x, tl = o.tol ?? 0.15; keys.right = dx > tl; keys.left = dx < -tl; if (o.creepTrack && (keys.right || keys.left)) keys.duck = true; }
     return !!fn(game, ctx);
   } }),
   hold: (k, sec, until) => ({ name: `hold ${Object.keys(k)}`, timeout: sec + 5, tick(t) { release(); Object.assign(keys, k); t.w = (t.w || 0) + DT; if (t.w >= sec || (until && until(game, ctx))) { release(); return true; } return false; } }),
