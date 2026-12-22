@@ -20,8 +20,17 @@ export function initUI(opts) {
   setUiBlocker(() => !$('note').hidden || !$('ending').hidden);
   // menu buttons
   $('btnContinue').onclick = () => { begin(save.cur.level, save.cur.cp); };
+  // a second tap confirms (browser confirm() boxes are blocked in embedded pages)
+  let newArmed = 0;
   $('btnNew').onclick = () => {
-    if (save.started && !confirm('Start a new game? Your collected sparks and notes are kept, but your place is reset.')) return;
+    const b = $('btnNew');
+    if (save.started && performance.now() - newArmed > 3000) {
+      newArmed = performance.now();
+      b.textContent = 'Tap again: restart from level 1';
+      setTimeout(() => { if (performance.now() - newArmed >= 2900) b.textContent = 'New game'; }, 3000);
+      return;
+    }
+    newArmed = 0; b.textContent = 'New game';
     save.cur = { level: 0, cp: 0 }; store(); begin(0, 0);
   };
   $('btnLevels').onclick = () => showPanel('levelsPanel');
