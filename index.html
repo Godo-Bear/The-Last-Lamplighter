@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050708">
+<meta name="description" content="The Last Lamplighter: a dark, atmospheric side-view puzzle-platformer. You are Wick, a tiny child in a giant abandoned hotel. Whatever your torch shines on wakes up.">
+<title>The Last Lamplighter</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="vig"></div>
+<div id="flash"></div>
+
+<div id="hud" hidden>
+  <div id="hud-left"><span id="sparkCount" title="Lost sparks"></span><span id="levelSparks"></span></div>
+  <svg id="eye" viewBox="0 0 76 40" role="img" aria-label="How close you are to being noticed"><path id="lid" fill="#120d0c" stroke="#f3e6cf" stroke-width="2.5"/><circle id="iris" cx="38" cy="20" r="8" fill="#d8583f"/><circle id="pupil" cx="38" cy="20" r="3" fill="#0a0606"/></svg>
+  <div id="hud-right"><span id="torchIcon" title="Torch"></span><button id="pauseBtn" aria-label="Pause">II</button></div>
+</div>
+<div id="use" hidden></div>
+<div id="say" aria-live="polite"></div>
+<div id="hint" hidden></div>
+<div id="card" hidden><h2 id="cardTitle"></h2><p id="cardSub"></p></div>
+<div id="fade"><div id="fadeText"></div><div id="fadeSub"></div></div>
+
+<div id="touch" hidden>
+  <button data-k="left" class="tb" style="left:14px;bottom:22px" aria-label="Left">◀</button>
+  <button data-k="right" class="tb" style="left:94px;bottom:22px" aria-label="Right">▶</button>
+  <button data-k="duck" class="tb" style="left:54px;bottom:100px" aria-label="Duck">▼</button>
+  <button data-k="jump" class="tb big" style="right:16px;bottom:22px" aria-label="Jump">Jump</button>
+  <button data-k="use" class="tb" style="right:104px;bottom:28px" aria-label="Use">Use</button>
+  <button data-k="torch" class="tb" style="right:16px;bottom:116px" aria-label="Torch">Torch</button>
+  <button data-k="run" class="tb small" style="right:104px;bottom:110px" aria-label="Run toggle">Run</button>
+</div>
+
+<section id="menu" class="menu" hidden>
+  <div class="panel" id="mainPanel">
+    <h1>The Last<br>Lamplighter</h1>
+    <p class="lede" id="lede">Everyone has left the hotel except you, your torch, and the thing that collects lights. Whatever your torch touches wakes up.</p>
+    <div class="col">
+      <button class="go" id="btnContinue">Continue</button>
+      <button class="alt" id="btnNew">New game</button>
+      <button class="alt" id="btnLevels">Level select</button>
+      <button class="alt" id="btnCollect">Collectibles</button>
+      <button class="alt" id="btnSettings">Settings</button>
+      <button class="alt" id="btnControls">Controls</button>
+    </div>
+  </div>
+  <div class="panel" id="pausePanel" hidden>
+    <h2>Paused</h2>
+    <p class="lede">The hotel is holding its breath.</p>
+    <div class="col">
+      <button class="go" id="btnResume">Resume</button>
+      <button class="alt" id="btnRestartCp">Restart from checkpoint</button>
+      <button class="alt" id="btnRestartLv">Restart level</button>
+      <button class="alt" id="btnSettings2">Settings</button>
+      <button class="alt" id="btnControls2">Controls</button>
+      <button class="alt" id="btnQuit">Title screen</button>
+    </div>
+  </div>
+  <div class="panel wide" id="levelsPanel" hidden>
+    <h2>Level select</h2>
+    <div id="levelGrid"></div>
+    <button class="alt back">Back</button>
+  </div>
+  <div class="panel wide" id="collectPanel" hidden>
+    <h2>Collectibles</h2>
+    <p class="lede" id="collectSummary"></p>
+    <div id="collectGrid"></div>
+    <h3>Notes</h3>
+    <div id="noteList"></div>
+    <h3>Endings</h3>
+    <div id="endingList"></div>
+    <button class="alt back">Back</button>
+  </div>
+  <div class="panel" id="settingsPanel" hidden>
+    <h2>Settings</h2>
+    <label><span>Brightness</span><input type="range" id="setBright" min="0.4" max="2.2" step="0.05"></label>
+    <label><span>Volume</span><input type="range" id="setVol" min="0" max="1" step="0.05"></label>
+    <label><span>Music</span><input type="range" id="setMusic" min="0" max="1" step="0.05"></label>
+    <label><span>Shadows</span><select id="setShadows"><option value="soft">Soft</option><option value="hard">Hard</option><option value="off">Off</option></select></label>
+    <label><span>Quality</span><select id="setQuality"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    <label><span>Show hints</span><input type="checkbox" id="setHints"></label>
+    <label><span>Camera shake</span><input type="checkbox" id="setShake"></label>
+    <p class="small">Dark is the default. If you can't make out the room's shapes, turn brightness up.</p>
+    <button class="alt back">Back</button>
+  </div>
+  <div class="panel" id="controlsPanel" hidden>
+    <h2>Controls</h2>
+    <dl>
+      <dt>A / D</dt><dd>walk (hold Shift to run)</dd>
+      <dt>Space</dt><dd>jump (hold for higher)</dd>
+      <dt>S</dt><dd>duck and creep quietly</dd>
+      <dt>Mouse</dt><dd>aim the torch</dd>
+      <dt>F or click</dt><dd>torch on / off</dd>
+      <dt>E</dt><dd>use, read, pull (hold E and walk away from a crate)</dd>
+      <dt>Esc / P</dt><dd>pause</dd>
+      <dt>Gamepad</dt><dd>left stick move, right stick aim, A jump, B duck, X use, RB / Y torch, LB run, Start pause</dd>
+      <dt>Touch</dt><dd>on-screen buttons; drag anywhere else to aim</dd>
+    </dl>
+    <button class="alt back">Back</button>
+  </div>
+</section>
+
+<section id="note" class="modal" hidden><div class="paper"><h3 id="noteTitle"></h3><p id="noteBody"></p><button class="alt" id="noteClose">Close</button></div></section>
+<section id="ending" class="modal" hidden><div class="endcard"><h2 id="endTitle"></h2><p id="endText"></p><p id="endStats" class="small"></p><button class="go" id="endBtn">Return to the title</button></div></section>
+<div id="nogl" hidden><p>Your browser couldn't start WebGL, which this game needs. Try another browser, or turn on hardware acceleration.</p></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
