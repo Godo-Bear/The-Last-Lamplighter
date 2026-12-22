@@ -139,7 +139,6 @@ export default {
       }
     });
 
-    props.fgPost(10, 6); props.fgPost(34, 6); props.fgPost(62, 6);
 
     k.cps([[2, 0], [20, 9], [46, 9]]);
     k.say(13.5, 'Light the ring on the lift to ride it up. It stops when the light leaves it.', 5);

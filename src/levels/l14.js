@@ -130,7 +130,6 @@ export default {
     k.lamp(104, 5.4, { i: 0.8, c: 0xffc070, top: 6 });
     k.exit(104.5, 2);
 
-    props.fgPost(20, 6); props.fgPost(58, 6); props.fgPost(90, 6);
 
     k.cps([[2, 0], [30, 0.8], [57, 0.8], [83, 2]]);
     k.hint(15, 100, 'Run (Shift) and keep running. Light the weathervane as you reach the wide gap: its shadow is your bridge.');

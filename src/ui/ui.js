@@ -167,7 +167,10 @@ export function showEnding(kind) {
 let sayText = '', endingShown = false;
 export function updateUI(dt) {
   const P = game.P, lv = game.lv, playing = game.state === 'play';
-  if (consume('pause') || consume('blur')) {
+  // losing focus pauses the game (never resumes it); the test bot ignores it
+  const blurred = consume('blur') && !game.autoplay;
+  if (blurred && game.state === 'play' && $('note').hidden) pause();
+  if (consume('pause')) {
     if (!$('note').hidden) closeNote();
     else if (game.state === 'play') pause();
     else if (game.state === 'pause' && !$('menu').hidden) resume();

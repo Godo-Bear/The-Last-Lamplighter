@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers: serves the built game (./dist) as static assets.
+  // No Worker script and no secrets: everything runs in the player's browser.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "last-lamplighter",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

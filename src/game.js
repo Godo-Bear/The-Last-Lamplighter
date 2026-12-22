@@ -109,7 +109,7 @@ export function loadLevel(index, cp = 0) {
 
 // start (or restart) a level from the menus, with a title card
 export function startLevel(index, cp = 0, opts = {}) {
-  game.state = 'play';
+  game.state = 'play'; game.transition = null;
   loadLevel(index, cp);
   save.started = true;
   save.cur = { level: index, cp };

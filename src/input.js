@@ -69,6 +69,8 @@ export function initInput(canvas) {
   });
   canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && e.buttons) setTouchAim(e); });
   addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') { input.touch = true; input.lastDevice = 'touch'; } }, true);
+  addEventListener('touchstart', () => { input.touch = true; input.lastDevice = 'touch'; }, { capture: true, passive: true });
+  try { if (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0) input.touch = true; } catch (e) { /* no matchMedia */ }
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 

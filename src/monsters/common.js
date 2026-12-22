@@ -16,7 +16,8 @@ export function seesLight(x, y, range) {
   const h = hand(P);
   const d = hypot(h.x - x, h.y - y);
   if (d > range) return 0;
-  if (!clearLine(lv, h.x, h.y, x, y, null)) return 0;
+  // the glow around the child counts too, so a torch pushed into a crate does not hide them
+  if (!clearLine(lv, h.x, h.y, x, y, null) && !clearLine(lv, P.x, P.y + 0.75, x, y, null)) return 0;
   return litPoint(P, lv, x, y, 0.8) ? 2.5 : 1;
 }
 
