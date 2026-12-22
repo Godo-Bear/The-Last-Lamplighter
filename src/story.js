@@ -30,10 +30,10 @@ export const ENDINGS = {
   },
   free: {
     title: 'Every Window Lit',
-    text: 'You set the torch in the great lantern and let go. Every light the hotel ever took rises out of it like sparks from a bonfire, through the roof and up into the morning.\n\nIn the hotel there is only a small blue raincoat on the floor, still warm.',
+    text: 'You set the torch in the great lantern and let go. Every light the hotel ever took rises out of it like sparks from a bonfire, through the roof and up into the morning.\n\nIn the hotel there is only a small patched cap with brass goggles on the floor, still warm.',
   },
   secret: {
     title: 'The Last Lamplighter',
-    text: 'You hold up the thirty lost sparks and they catch, one from another, until you are bright enough to give and still keep a flame. The lights go home. The Caretaker\'s bulb flickers, softens, and goes out at last, like a long breath.\n\nEvery night after, a small figure in a blue raincoat walks the empty halls and lights the lamps, so that nobody, anywhere in that hotel, is ever afraid of the dark again.',
+    text: 'You hold up the thirty lost sparks and they catch, one from another, until you are bright enough to give and still keep a flame. The lights go home. The Caretaker\'s bulb flickers, softens, and goes out at last, like a long breath.\n\nEvery night after, a small figure in a patched green jacket and goggles walks the empty halls and lights the lamps, so that nobody, anywhere in that hotel, is ever afraid of the dark again.',
   },
 };

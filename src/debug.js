@@ -58,7 +58,7 @@ export const S = {
   use: () => ({ name: 'use', tick() { press('use'); return true; } }),
   call: (fn, desc = 'call') => ({ name: desc, tick() { fn(game, ctx); return true; } }),
   cp: (i) => ({ name: `cp ${i}`, cpMarker: i, tick() { return true; } }),
-  log: (m) => ({ name: 'log', tick() { log.push(m); return true; } }),
+  log: (m) => ({ name: 'log', tick() { log.push(typeof m === 'function' ? m(game, ctx) : m); return true; } }),
 };
 let aimFn = null, log = [];
 
