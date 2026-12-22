@@ -74,7 +74,7 @@ export function runSolution(levelIndex, opts = {}) {
   input.pressed.clear();
   hideMenu();
   startLevel(levelIndex, fromCp, { noCard: true });
-  const steps = def.solution(S).flat(Infinity);
+  const steps = (opts.variant && def.solutions?.[opts.variant] ? def.solutions[opts.variant] : def.solution)(S).flat(Infinity);
   let i = 0;
   if (fromCp > 0) { const m = steps.findIndex((s) => s.cpMarker === fromCp); if (m < 0) return { ok: false, error: `no cp marker ${fromCp}` }; i = m + 1; }
   const report = { level: levelIndex, name: def.name, fromCp, ok: false, deaths: [], cps: [fromCp], sparks: [], time: 0, failStep: null, log };
