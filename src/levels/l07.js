@@ -9,10 +9,10 @@ export function jackBox(k, x, y, o = {}) {
   const col = o.col || ['#a8403a', '#e0c070'];
   const s = k.block(x - 1, x + 1, y, y + 1.2, P(col[0], col[1], 'stars'), { d: 1.8 });
   box(2.06, 0.1, 1.86, k.M.brass, x, y + 1.2, 0);
-  const crank = group(x + 1.05, y + 0.6, 0.6);
-  cyl(0.04, 0.04, 0.3, k.M.brass, 0, 0, 0.15, crank, 6).rotation.x = Math.PI / 2;
-  box(0.06, 0.4, 0.06, k.M.brass, 0, 0.2, 0.3, crank);
-  const l = k.wake(x + 1.05, y + 0.6, { r: 0.45, z: 0.7, up: 1.3, down: 1 });
+  const crank = group(x + 0.55, y + 0.6, 0.95);
+  box(0.06, 0.42, 0.06, k.M.brass, 0, 0.2, 0.05, crank);
+  ball(0.07, k.C(0x8a2a22, 0.5), 0, 0.4, 0.1, crank, 6, 5);
+  const l = k.wake(x, y + 0.6, { r: 0.5, z: 0.95, up: 1.3, down: 1 });
   const jack = group(x, y + 1.2, -0.2);
   const spring = [];
   for (let i = 0; i < 5; i++) spring.push(torus(0.2, 0.04, k.M.iron, 0, 0.1 + i * 0.18, 0, jack, Math.PI * 2, 5, 14));
@@ -56,10 +56,10 @@ export default {
     k.window(30, 10, 3, 4, { moon: true });
 
     // ---- 0-13: the nursery corner; a jack-in-the-box to the high shelf (spark 2)
-    jackBox(k, 4.5, 0, { col: ['#3a6a4a', '#e0c070'] });
-    k.shelf(6, 11.4, 6.6, M.wood);
-    k.spark(9.4, 7.3, 2);
-    k.note(7.2, 6.6, 'tickets');
+    jackBox(k, 4.5, 0, { col: ['#3a6a4a', '#e0c070'], power: 17 });
+    k.shelf(6, 11.4, 5.8, M.wood);
+    k.spark(9.4, 6.5, 2);
+    k.note(7.2, 5.8, 'tickets');
     props.rockingHorse(1, 0, -3.2, 1.3);
     k.block(8, 13.4, 0, 1.2, P('#7a3a2a', '#c09a50', 'stripe'), { d: 2.4 });
 
@@ -76,7 +76,7 @@ export default {
     torus(0.3, 0.07, M.brass, 0, 0, 0, key, Math.PI * 2, 6, 16);
     const kw = k.wake(13.2, 1.7, { r: 0.42, up: 5, down: 4 });
     k.flag('kw', kw);
-    const train = k.ride({ from: [14.5, 1.2], to: [36.4, 1.2], w: 3.2, wake: kw, speed: 2.0, back: 0, vis: tv, wakeFollow: [-1.3, 0.5], onMove: (r, dt) => { key.rotation.x += r.moving * dt * 5; if (r.moving && Math.random() < dt * 8) k.sfx.ratchet(tv.position.x); } });
+    const train = k.ride({ from: [14.5, 1.2], to: [36.4, 1.2], w: 3.2, wake: kw, speed: 2.0, back: 0, vis: tv, drive: (r) => r.ridden && kw.amt > 0.3, wakeFollow: [-1.3, 0.5], onMove: (r, dt) => { key.rotation.x += r.moving * dt * 5; if (r.moving && Math.random() < dt * 8) k.sfx.ratchet(tv.position.x); } });
     k.flag('train', train);
     // the tunnel: duck!
     k.block(24, 28, 2.25, 6, P('#5a4a7a', '#c8a050', 'brick'), { d: 2.4 });
@@ -120,16 +120,17 @@ export default {
     const kw = () => ctx.lv.flags.kw;
     const tr = () => ctx.lv.flags.train;
     return [
-      S.go(4.3), S.aim(5.55, 0.6), S.until((g) => !g.P.ground && g.P.vy > 4, 6, 'jack pops'), S.hold({ right: true }, 0.9), S.go(9.4), S.wait(0.2),
+      S.go(4.3), S.aim(4.5, 0.6), S.until((g) => !g.P.ground && g.P.vy > 4, 6, 'jack pops'), S.hold({ right: true }, 0.9), S.go(9.4), S.wait(0.2),
       S.go(10.8), S.jump(1, { hold: 0.2 }), S.go(11.8), S.cp(1), S.torch(true),
       S.go(14.9), S.aimAt(() => ({ x: kw().x, y: kw().y })),
       S.until((g) => tr().vis.position.x > 21, 12, 'train to the tunnel', { keep: true }),
       S.until((g) => tr().vis.position.x > 29.5, 12, 'through the tunnel', { duck: true, keep: true }),
       S.until((g) => tr().vis.position.x > 36.2, 12, 'train at the station', { keep: true }),
-      S.go(39.5), S.go(41.6), S.aim(42.85, 1.8), S.until((g) => !g.P.ground && g.P.vy > 4, 6, 'jack 1 pops'), S.hold({ right: true }, 0.6), S.go(46.5), S.cp(2), S.torch(true),
-      S.go(48.4), S.aim(49.65, 6.8), S.until((g) => !g.P.ground && g.P.vy > 4, 6, 'jack 2 pops'), S.hold({ right: true }, 1.0), S.go(58.6), S.go(61.9), S.go(63), S.cp(3), S.torch(true),
-      S.go(63.6), S.aim(68, 8.4), S.wait(0.5), S.jump(1, { hold: 0.35 }), S.go(71.2), S.torch(false), S.go(72.6),
-      S.jump(1, { run: true }), S.go(81.4), S.jump(1, { run: true, stopAt: 86.2 }), S.go(86.2), S.torch(true), S.aim(87.45, 0.6),
+      S.go(39.5), S.go(41.6), S.aim(41.8, 1.8), S.until((g) => !g.P.ground && g.P.vy > 4, 6, 'jack 1 pops'), S.hold({ right: true }, 0.6), S.go(46.5), S.cp(2), S.torch(true),
+      S.go(48.4), S.aim(48.6, 6.8), S.until((g) => !g.P.ground && g.P.vy > 4, 6, 'jack 2 pops'), S.hold({ right: true }, 1.0), S.go(58.6), S.go(61.9), S.go(63), S.cp(3), S.aim(68, 8.4), S.torch(true),
+      S.go(63.6), S.wait(0.5), S.jump(1, { hold: 0.35 }), S.go(71.2), S.torch(false), S.go(72.4),
+      S.go(80, { run: true, until: (g) => g.P.x > 74.0 }), S.jump(1, { run: true }), S.go(81.2),
+      S.go(86, { run: true, until: (g) => g.P.x > 81.9 }), S.jump(1, { run: true, stopAt: 86.2 }), S.go(86.2), S.torch(true), S.aim(86.4, 0.6),
       S.until((g) => !g.P.ground && g.P.vy > 4, 6, 'jack 3 pops'), S.hold({ right: true }, 1.2), S.go(97.4),
     ];
   },

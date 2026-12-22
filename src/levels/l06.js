@@ -74,7 +74,6 @@ export default {
     });
     k.block(32.2, 40, 0, H, wood, { d: 3 });
     props.basket(37, H, -0.6, 1, 1.2);
-    k.note(38.6, H, 'hook');
 
     // ---- 40-88: the cleaver chase
     for (const [x, h, w] of [[52, 1.0, 1.2], [61, 1.4, 1.4], [70, 1.0, 1.2], [78, 1.3, 1.4]]) {
